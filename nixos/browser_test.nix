@@ -56,6 +56,10 @@ pkgs.testers.runNixOSTest {
     };
 
     environment.systemPackages = [ pkgs.curl pkgs.jq pkgs.zip pyEnv ];
+    # VM test nodes install the `doc` output of every systemPackage by default.
+    # pyEnv pulls python3.14-doc, whose Sphinx build is broken in nixpkgs
+    # 2026-12-24 (fixed upstream in 12ac6567e2); the test needs no package docs.
+    documentation.doc.enable = false;
     virtualisation.memorySize = 4096;
     virtualisation.cores = 2;
   };
